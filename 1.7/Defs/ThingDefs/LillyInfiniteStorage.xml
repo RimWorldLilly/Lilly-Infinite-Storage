@@ -12,18 +12,18 @@
     </graphicData>
     <size>(1,1)</size>
     <statBases>
-      <MaxHitPoints>150</MaxHitPoints>
-      <Mass>20</Mass>
-      <WorkToBuild>2000</WorkToBuild>
-      <Flammability>0.2</Flammability>
+      <MaxHitPoints>100000</MaxHitPoints>
+      <Mass>1</Mass>
+      <WorkToBuild>1000</WorkToBuild>
+      <!-- <Flammability>0.2</Flammability> -->
     </statBases>
-    <stuffCategories>
+    <!-- <stuffCategories>
       <li>Metallic</li>
     </stuffCategories>
-    <costStuffCount>20</costStuffCount>
+    <costStuffCount>20</costStuffCount> -->
     <costList>
-      <Steel>80</Steel>
-      <ComponentSpacer>4</ComponentSpacer>
+      <Steel>1</Steel>
+      <ComponentSpacer>1</ComponentSpacer>
     </costList>
     <researchPrerequisites>
       <li>LillyInfiniteStorageResearch</li>
