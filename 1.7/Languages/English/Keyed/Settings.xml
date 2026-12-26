@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyInfiniteStorage_AutoSelectAllFilters>Automatically select all storage filters</LillyInfiniteStorage_AutoSelectAllFilters>
+  <LillyInfiniteStorage_AutoSelectAllFilters_Desc>Automatically allow every item the game considers storable when a storage filter is empty. Existing customized filters are preserved.</LillyInfiniteStorage_AutoSelectAllFilters_Desc>
+</LanguageData>

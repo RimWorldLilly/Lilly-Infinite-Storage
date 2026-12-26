@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 - 2026-12-27
+
+- Add a mod setting to automatically select all storable items in empty storage filters; enabled by default.
+- Preserve filters that already contain user selections and initialize existing empty filters when the option is enabled.
+- Add a RimWorld 1.7 C# assembly, local Build.bat, and Windows GitHub Actions build workflow.
+
 ## 1.0.5 - 2026-12-26
 
 - Remove the unrequested research prerequisite so the storage building is available immediately.

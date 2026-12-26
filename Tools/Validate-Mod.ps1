@@ -54,6 +54,10 @@ if ($null -ne $about) {
         Add-Error "Unexpected packageId in About/About.xml."
     }
 
+    if ($about.ModMetaData.modClass -ne "Lilly.InfiniteStorage.InfiniteStorageMod") {
+        Add-Error "About/About.xml must register Lilly.InfiniteStorage.InfiniteStorageMod."
+    }
+
     $descriptionBytes = [System.Text.Encoding]::UTF8.GetByteCount([string]$about.ModMetaData.description)
     if ($descriptionBytes -gt 8000) {
         Add-Error "About description exceeds 8000 UTF-8 bytes."
@@ -116,14 +120,53 @@ if ($null -ne $graphicsDoc) {
     }
 }
 
-foreach ($relativePath in @(
+$sourceFiles = @(
+    "Source/Mod.csproj",
+    "Source/InfiniteStorageMod.cs",
+    "Source/InfiniteStorageSettings.cs",
+    "Source/AutoSelectAllStorageFilters.cs",
+    "Build.bat",
+    ".github/workflows/build.yml",
+    "1.7/Languages/English/Keyed/Settings.xml",
+    "1.7/Languages/Korean/Keyed/Settings.xml",
     "Textures/Lilly_64.png",
     "1.7/Textures/Things/Building/LillyInfiniteStorage.png",
     "1.7/Languages/English/DefInjected/ThingDef/LillyInfiniteStorage.xml",
     "1.7/Languages/Korean/DefInjected/ThingDef/LillyInfiniteStorage.xml"
-)) {
+)
+foreach ($relativePath in $sourceFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $relativePath) -PathType Leaf)) {
         Add-Error "Missing required file: $relativePath"
+    }
+}
+
+$project = Read-Xml "Source/Mod.csproj"
+if ($null -ne $project -and $project.Project.PropertyGroup.TargetFramework -ne "net10.0") {
+    Add-Error "Source/Mod.csproj must target net10.0 for RimWorld 1.7."
+}
+
+$settingsPath = Join-Path $root "Source/InfiniteStorageSettings.cs"
+if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+    $settingsSource = [System.IO.File]::ReadAllText($settingsPath)
+    if ($settingsSource -notmatch 'autoSelectAllStorageFilters\s*=\s*true') {
+        Add-Error "Auto-select-all storage filters must default to true."
+    }
+    if ($settingsSource -notmatch 'Scribe_Values\.Look\([\s\S]*?autoSelectAllStorageFilters[\s\S]*?true\s*\)') {
+        Add-Error "Auto-select-all storage filters must be saved with a true default."
+    }
+}
+
+$patchPath = Join-Path $root "Source/AutoSelectAllStorageFilters.cs"
+if (Test-Path -LiteralPath $patchPath -PathType Leaf) {
+    $patchSource = [System.IO.File]::ReadAllText($patchPath)
+    if ($patchSource -notmatch 'Building_Storage\.SpawnSetup') {
+        Add-Error "Automatic filter initialization must run after Building_Storage.SpawnSetup."
+    }
+    if ($patchSource -notmatch 'SetAllowAll\(null,\s*false\)') {
+        Add-Error "Automatic filter initialization must use the game's all-storable-items filter."
+    }
+    if ($patchSource -notmatch 'AllowedDefCount\s*>\s*0') {
+        Add-Error "Existing non-empty user filters must be preserved."
     }
 }
 
@@ -132,7 +175,7 @@ foreach ($obsoletePath in @(
     "1.7/Languages/English/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml",
     "1.7/Languages/Korean/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml"
 )) {
-    if (Test-Path -LiteralPath (Join-Path $root $obsoletePath)) {
+    if (Test-Path -LiteralPath (Join-Path $root $obsoletePath) -PathType Leaf) {
         Add-Error "Obsolete research file must not exist: $obsoletePath"
     }
 }
@@ -151,5 +194,5 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-Write-Host "Validation passed. XML and required RimWorld 1.7 Def settings are valid." -ForegroundColor Green
+Write-Host "Validation passed. XML, settings defaults, and RimWorld 1.7 source requirements are valid." -ForegroundColor Green
 exit 0

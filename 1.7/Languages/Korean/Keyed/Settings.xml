@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyInfiniteStorage_AutoSelectAllFilters>보관 필터 전체 자동 선택</LillyInfiniteStorage_AutoSelectAllFilters>
+  <LillyInfiniteStorage_AutoSelectAllFilters_Desc>필터가 비어 있는 저장고에서 게임이 저장 가능하다고 판단하는 모든 아이템을 자동으로 허용합니다. 직접 설정한 필터는 덮어쓰지 않습니다.</LillyInfiniteStorage_AutoSelectAllFilters_Desc>
+</LanguageData>
