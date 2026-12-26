@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 - 2026-12-27
+
+- Fix the Windows CI changelog update expression so generated assembly commits can complete.
+
 ## 1.0.6 - 2026-12-27
 
 - Add a mod setting to automatically select all storable items in empty storage filters; enabled by default.
