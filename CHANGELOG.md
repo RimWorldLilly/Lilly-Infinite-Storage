@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-26
+
+- Add a dedicated storage-unit texture instead of reusing the generic mod icon.
+
 ## 1.0.2 - 2026-12-26
 
 - Initial implementation of the 1×1 ASF-based storage building.
