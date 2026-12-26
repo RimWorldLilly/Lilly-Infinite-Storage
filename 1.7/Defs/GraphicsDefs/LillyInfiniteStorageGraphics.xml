@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AdaptiveStorage.GraphicsDef>
+    <defName>LillyInfiniteStorageGraphics</defName>
+    <targetDef>LillyInfiniteStorage</targetDef>
+    <graphics>
+      <li>
+        <graphicDatas>
+          <li>
+            <texPath>Things/Building/LillyInfiniteStorage</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>(1,1)</drawSize>
+          </li>
+        </graphicDatas>
+        <showContainedItems>false</showContainedItems>
+      </li>
+    </graphics>
+    <showContainedItems>false</showContainedItems>
+    <showBaseGraphic>false</showBaseGraphic>
+  </AdaptiveStorage.GraphicsDef>
+</Defs>

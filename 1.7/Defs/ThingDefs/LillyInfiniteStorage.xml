@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="AdaptiveStorageMinifiableBase">
+    <defName>LillyInfiniteStorage</defName>
+    <label>infinite storage</label>
+    <description>A compact storage unit that accepts every storable item type and prevents stored items from rotting.</description>
+    <thingClass>AdaptiveStorage.ThingClass</thingClass>
+    <graphicData>
+      <texPath>Things/Building/LillyInfiniteStorage</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>20</Mass>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>LillyInfiniteStorageResearch</li>
+    </researchPrerequisites>
+    <building>
+      <maxItemsInCell>2147483647</maxItemsInCell>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter />
+      </defaultStorageSettings>
+    </building>
+    <modExtensions>
+      <li Class="AdaptiveStorage.Extension">
+        <temperature>
+          <coolingOffset>1000</coolingOffset>
+          <coolingMin>-20</coolingMin>
+          <requiresPower>false</requiresPower>
+          <requiresSwitchOn>false</requiresSwitchOn>
+          <requiresFuel>false</requiresFuel>
+        </temperature>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

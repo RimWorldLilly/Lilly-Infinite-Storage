@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.2 - 2026-12-26
+
+- Initial implementation of the 1×1 ASF-based storage building.
+- Accepts all game-storable item types and uses a very high per-cell stack limit.
+- Applies ASF temperature control to prevent vanilla food rot without power or fuel.
+- Adds Korean and English Def translations, documentation, icon and validation workflow.
