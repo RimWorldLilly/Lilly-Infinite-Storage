@@ -7,7 +7,8 @@
 - The storage building must remain a single 1×1 cell.
 - All game-storable item types must remain eligible; do not add a static category allowlist that would exclude future modded categories.
 - Stored items must remain protected from vanilla temperature-based rot.
-- Do not add power, fuel, or a separate storage container unless the user explicitly changes the design.
+- The building must have no research prerequisite and should be available for construction as soon as the mod loads.
+- Do not add power, fuel, research gating, or a separate storage container unless the user explicitly changes the design.
 
 ## Architecture
 
@@ -42,7 +43,7 @@
 ## Verification checklist
 
 1. Load with RimWorld 1.7 and a compatible ASF release.
-2. Confirm the building appears in the ASF storage architect category and can be placed on one cell.
+2. Confirm the building appears in the ASF storage architect category without completing any research and can be placed on one cell.
 3. Confirm it accepts food, rotten food, medicine, apparel, weapons, resources, chunks, and items added by other mods.
 4. Confirm the Contents tab lists the items and allows them to be retrieved.
 5. Confirm food does not rot over an extended in-game period.

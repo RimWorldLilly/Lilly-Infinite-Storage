@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 - 2026-12-26
+
+- Remove the unrequested research prerequisite so the storage building is available immediately.
+- Remove the standalone research Def and its Korean and English translations.
+- Update construction documentation and validation rules to match research-free construction.
+
 ## 1.0.3 - 2026-12-26
 
 - Add a dedicated storage-unit texture instead of reusing the generic mod icon.

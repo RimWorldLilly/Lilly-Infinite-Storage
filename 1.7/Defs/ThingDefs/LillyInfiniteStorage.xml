@@ -25,9 +25,6 @@
       <Steel>1</Steel>
       <ComponentSpacer>1</ComponentSpacer>
     </costList>
-    <researchPrerequisites>
-      <li>LillyInfiniteStorageResearch</li>
-    </researchPrerequisites>
     <building>
       <maxItemsInCell>2147483647</maxItemsInCell>
       <preventDeteriorationOnTop>true</preventDeteriorationOnTop>

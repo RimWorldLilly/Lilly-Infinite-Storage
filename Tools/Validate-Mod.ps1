@@ -84,6 +84,9 @@ if ($null -ne $thingDoc) {
     if ([int64]$thing.building.maxItemsInCell -ne 2147483647) {
         Add-Error "maxItemsInCell must be 2147483647."
     }
+    if ($null -ne $thing.SelectSingleNode("researchPrerequisites")) {
+        Add-Error "Storage ThingDef must not have a research prerequisite."
+    }
 
     $extension = @($thing.modExtensions.li | Where-Object { $_.Class -eq "AdaptiveStorage.Extension" }) | Select-Object -First 1
     if ($null -eq $extension -or $null -eq $extension.temperature) {
@@ -116,14 +119,21 @@ if ($null -ne $graphicsDoc) {
 foreach ($relativePath in @(
     "Textures/Lilly_64.png",
     "1.7/Textures/Things/Building/LillyInfiniteStorage.png",
-    "1.7/Defs/ResearchProjectDefs/LillyInfiniteStorageResearch.xml",
     "1.7/Languages/English/DefInjected/ThingDef/LillyInfiniteStorage.xml",
-    "1.7/Languages/English/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml",
-    "1.7/Languages/Korean/DefInjected/ThingDef/LillyInfiniteStorage.xml",
-    "1.7/Languages/Korean/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml"
+    "1.7/Languages/Korean/DefInjected/ThingDef/LillyInfiniteStorage.xml"
 )) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $relativePath) -PathType Leaf)) {
         Add-Error "Missing required file: $relativePath"
+    }
+}
+
+foreach ($obsoletePath in @(
+    "1.7/Defs/ResearchProjectDefs/LillyInfiniteStorageResearch.xml",
+    "1.7/Languages/English/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml",
+    "1.7/Languages/Korean/DefInjected/ResearchProjectDef/LillyInfiniteStorageResearch.xml"
+)) {
+    if (Test-Path -LiteralPath (Join-Path $root $obsoletePath)) {
+        Add-Error "Obsolete research file must not exist: $obsoletePath"
     }
 }
 

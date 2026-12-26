@@ -11,16 +11,17 @@ A 1×1 infinite-style storage building for RimWorld 1.7. It uses the storage imp
 - **Power and fuel:** None required.
 - **Storage UI:** Uses the ASF Contents tab and standard item retrieval.
 - **Rendering:** Contained item rendering is hidden; only the storage building graphic is shown. Contents remain accessible in the Contents tab.
+- **Research requirement:** None. The building is available as soon as the mod loads successfully.
 
 ## Capacity details
 
 maxItemsInCell is set to 2147483647, the maximum signed 32-bit integer. This is an extremely high stack-slot limit, not mathematical infinity. Practical limits are still imposed by memory and the game's data structures. Each individual stack continues to obey its ThingDef stackLimit.
 
-## Research and construction
+## Construction
 
-- Research: Infinite Storage (Spacer, base cost 1,000, requires Multi-Analyzer).
-- Materials: 20 units of metallic stuff, 80 steel, and 4 spacer components.
-- Work: 2,000.
+- **Research:** None required.
+- **Materials:** 1 steel and 1 spacer component.
+- **Work:** 1,000.
 
 ## Requirements
 
