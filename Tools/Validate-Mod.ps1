@@ -148,11 +148,13 @@ if ($null -ne $project -and $project.Project.PropertyGroup.TargetFramework -ne "
 $settingsPath = Join-Path $root "Source/InfiniteStorageSettings.cs"
 if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
     $settingsSource = [System.IO.File]::ReadAllText($settingsPath)
-    if ($settingsSource -notmatch 'autoSelectAllStorageFilters\s*=\s*true') {
-        Add-Error "Auto-select-all storage filters must default to true."
-    }
-    if ($settingsSource -notmatch 'Scribe_Values\.Look\([\s\S]*?autoSelectAllStorageFilters[\s\S]*?true\s*\)') {
-        Add-Error "Auto-select-all storage filters must be saved with a true default."
+    foreach ($settingName in @("autoSelectAllStorageFilters", "autoAddNewModItems")) {
+        if ($settingsSource -notmatch "$settingName\s*=\s*true") {
+            Add-Error "$settingName must default to true."
+        }
+        if ($settingsSource -notmatch "Scribe_Values\.Look\([\s\S]*?$settingName[\s\S]*?true\s*\)") {
+            Add-Error "$settingName must be saved with a true default."
+        }
     }
 }
 
@@ -167,6 +169,15 @@ if (Test-Path -LiteralPath $patchPath -PathType Leaf) {
     }
     if ($patchSource -notmatch 'AllowedDefCount\s*>\s*0') {
         Add-Error "Existing non-empty user filters must be preserved."
+    }
+    if ($patchSource -notmatch 'EverStorable\(willMinifyIfPossible:\s*true\)') {
+        Add-Error "New-item tracking must include only game-storable ThingDefs."
+    }
+    if ($patchSource -notmatch 'knownStorableThingDefKeys') {
+        Add-Error "The known storable ThingDef baseline must be persisted."
+    }
+    if ($patchSource -notmatch 'SetAllow\(thingDef,\s*true\)') {
+        Add-Error "Newly introduced storable ThingDefs must be allowed in existing filters."
     }
 }
 

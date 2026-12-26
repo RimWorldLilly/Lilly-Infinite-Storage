@@ -31,14 +31,14 @@
 [한국어]
 Lilly - Infinite Storage는 RimWorld 1.7용 1×1 무한 저장고를 추가합니다. 음식과 의약품을 포함해 게임에서 저장 가능한 모든 종류의 아이템을 같은 저장고에 함께 보관할 수 있으며, ASF 온도 제어를 사용해 보관 중인 아이템의 부패를 방지합니다. 전력이나 연료는 필요하지 않습니다.
 
-보관 필터 전체 자동 선택 옵션이 기본으로 켜져 있습니다. 필터가 비어 있는 저장고에는 게임에서 저장 가능한 모든 아이템을 자동으로 허용하며, 직접 수정한 필터는 덮어쓰지 않습니다. 이 옵션은 모드 설정에서 끌 수 있습니다.
+보관 필터 전체 자동 선택 옵션과 모드 변경 시 새 아이템 자동 추가 옵션은 기본으로 켜져 있습니다. 비어 있는 필터에는 저장 가능한 모든 아이템을 허용하며, 모드나 DLC 업데이트로 새 저장 가능 아이템이 생기면 기존 저장고 필터에 새 항목만 추가합니다. 기존에 직접 설정한 선택과 거부는 유지됩니다.
 
 저장고는 Adaptive Storage Framework의 저장 시스템, Contents 탭, 아이템 등록 및 회수 기능을 사용합니다. 저장량은 셀당 스택 한도를 게임의 정수 최대치로 설정하며, 아이템 그래픽을 숨겨 대량 저장 시 불필요한 렌더링 부하를 줄입니다.
 
 [English]
 Lilly - Infinite Storage adds a 1×1 storage building for RimWorld 1.7. It accepts every item type that the game considers storable, including food and medicine, and uses Adaptive Storage Framework temperature control to prevent stored items from rotting. It requires no power or fuel.
 
-The automatic select-all storage filters option is enabled by default. Empty storage filters are populated with every item type the game considers storable, while filters that have already been customized are preserved. This option can be disabled in the mod settings.
+Both automatic select-all for empty storage filters and automatic addition of newly introduced items after mod changes are enabled by default. Empty filters allow every storable item, and newly introduced storable items from mod or DLC updates are added to existing storage filters without replacing previous selections or restrictions.
 
 The building uses Adaptive Storage Framework storage, its Contents tab, and its standard item registration and retrieval. Its per-cell stack limit is set to the maximum signed 32-bit integer, and contained-item rendering is hidden to avoid unnecessary rendering overhead when storing large collections.
 
@@ -51,5 +51,5 @@ https://github.com/RimWorldLilly/Lilly-Infinite-Storage
 
 라이선스 / License: GNU General Public License v3.0 only (GPL-3.0-only).
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.8</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.9</modVersion>
 </ModMetaData>

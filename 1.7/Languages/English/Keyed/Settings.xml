@@ -2,4 +2,6 @@
 <LanguageData>
   <LillyInfiniteStorage_AutoSelectAllFilters>Automatically select all storage filters</LillyInfiniteStorage_AutoSelectAllFilters>
   <LillyInfiniteStorage_AutoSelectAllFilters_Desc>Automatically allow every item the game considers storable when a storage filter is empty. Existing customized filters are preserved.</LillyInfiniteStorage_AutoSelectAllFilters_Desc>
+  <LillyInfiniteStorage_AutoAddNewModItems>Automatically add new items when mods change</LillyInfiniteStorage_AutoAddNewModItems>
+  <LillyInfiniteStorage_AutoAddNewModItems_Desc>When a mod or DLC is added or updated and introduces new storable items, automatically allow only the new items and special filters in existing storage filters. Existing selections are preserved.</LillyInfiniteStorage_AutoAddNewModItems_Desc>
 </LanguageData>

@@ -2,4 +2,6 @@
 <LanguageData>
   <LillyInfiniteStorage_AutoSelectAllFilters>보관 필터 전체 자동 선택</LillyInfiniteStorage_AutoSelectAllFilters>
   <LillyInfiniteStorage_AutoSelectAllFilters_Desc>필터가 비어 있는 저장고에서 게임이 저장 가능하다고 판단하는 모든 아이템을 자동으로 허용합니다. 직접 설정한 필터는 덮어쓰지 않습니다.</LillyInfiniteStorage_AutoSelectAllFilters_Desc>
+  <LillyInfiniteStorage_AutoAddNewModItems>모드 변경 시 새 아이템 자동 추가</LillyInfiniteStorage_AutoAddNewModItems>
+  <LillyInfiniteStorage_AutoAddNewModItems_Desc>모드 또는 DLC를 추가하거나 업데이트해 새로운 저장 가능 아이템이 생기면 기존 저장고 필터에 새 아이템과 특수 필터만 추가로 허용합니다. 기존 선택은 유지합니다.</LillyInfiniteStorage_AutoAddNewModItems_Desc>
 </LanguageData>

@@ -30,19 +30,29 @@ namespace Lilly.InfiniteStorage
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
 
-            bool previousValue = settings.autoSelectAllStorageFilters;
+            bool previousSelectAll = settings.autoSelectAllStorageFilters;
+            bool previousAutoAdd = settings.autoAddNewModItems;
+
             listing.CheckboxLabeled(
                 "LillyInfiniteStorage_AutoSelectAllFilters".Translate(),
                 ref settings.autoSelectAllStorageFilters,
                 "LillyInfiniteStorage_AutoSelectAllFilters_Desc".Translate());
 
+            listing.Gap(8f);
+
+            listing.CheckboxLabeled(
+                "LillyInfiniteStorage_AutoAddNewModItems".Translate(),
+                ref settings.autoAddNewModItems,
+                "LillyInfiniteStorage_AutoAddNewModItems_Desc".Translate());
+
             listing.End();
 
-            if (previousValue != settings.autoSelectAllStorageFilters)
+            if (previousSelectAll != settings.autoSelectAllStorageFilters ||
+                previousAutoAdd != settings.autoAddNewModItems)
             {
                 settings.Write();
 
-                if (settings.autoSelectAllStorageFilters)
+                if (settings.autoSelectAllStorageFilters || settings.autoAddNewModItems)
                     AutoSelectAllStorageFiltersUtility.ApplyToExistingStorages();
             }
         }

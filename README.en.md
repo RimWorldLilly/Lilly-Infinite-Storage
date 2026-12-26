@@ -12,15 +12,27 @@ A 1×1 infinite-style storage building for RimWorld 1.7. It uses the storage imp
 - **Storage UI:** Uses the ASF Contents tab and standard item retrieval.
 - **Rendering:** Contained item rendering is hidden; only the storage building graphic is shown. Contents remain accessible in the Contents tab.
 
-## Storage filter setting
+## Storage filter settings
 
-The **Automatically select all storage filters** option in Mod Settings is enabled by default.
+### Automatically select all storage filters
+
+Enabled by default.
 
 - When a storage filter is empty, it is populated with every ThingDef the game considers storable.
 - Filters that already contain user selections are not overwritten.
-- Existing storage buildings with empty filters are initialized when the save is loaded.
+- Existing storage buildings with empty filters are initialized when the building is loaded.
 - Enabling the option during a game immediately initializes empty filters on currently loaded maps.
-- Disabling the option stops future automatic initialization. It does not undo filters that were already populated.
+- Disabling the option stops future select-all initialization. It does not undo filters that were already populated.
+
+### Automatically add new items when mods change
+
+Enabled by default.
+
+- Detects newly introduced storable ThingDefs when a mod or DLC is enabled or an existing mod is updated.
+- Adds only the new item definitions and configurable special filters to existing infinite-storage filters.
+- Existing item selections and restrictions are preserved.
+- Items removed by disabling a mod are not automatically removed from storage filters.
+- The known Def list is saved in the mod settings and applied when an existing storage building loads or a new one is placed.
 
 ## Capacity details
 
@@ -49,7 +61,7 @@ Temperature settings use AdaptiveStorage.Extension.temperature:
 - requiresSwitchOn = false
 - requiresFuel = false
 
-Filter initialization runs after the game's Building_Storage.SpawnSetup and calls ThingFilter.SetAllowAll(null, false) to allow all item definitions the game considers storable. Both the fixed parent filter and the active storage filter are handled. Existing non-empty filters are preserved.
+Select-all initialization uses the game's ThingFilter.SetAllowAll(null, false). New-item detection tracks the DefName and owning package ID of storable ThingDefs and configurable SpecialThingFilterDefs, then compares the lists with the previous run.
 
 AdaptiveStorage.GraphicsDef.showContainedItems is disabled so a large number of stored Things are not individually rendered on the same map cell. This does not disable storage or the Contents tab.
 
@@ -58,7 +70,7 @@ AdaptiveStorage.GraphicsDef.showContainedItems is disabled so a large number of 
 - “All items” means all items the game considers storable. Pawns, buildings, terrain, and other non-storable Things are not supported by this definition.
 - The capacity is effectively enormous, not literally infinite. Holding very large numbers of distinct Thing stacks increases save size and memory usage.
 - ASF temperature control lowers AmbientTemperature for stored Things. It cannot guarantee that every mod-specific spoilage or deterioration system is disabled.
-- In-game placement, migration of existing empty filters, save/load, and food-rot behavior must still be verified with the actual RimWorld 1.7 and ASF combination.
+- In-game placement, mod-update migration, save/load, and food-rot behavior must still be verified with the actual RimWorld 1.7 and ASF combination.
 
 ## Development and validation
 

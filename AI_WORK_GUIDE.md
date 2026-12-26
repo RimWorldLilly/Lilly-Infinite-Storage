@@ -8,7 +8,8 @@
 - All game-storable item types must remain eligible; do not add a static category allowlist that would exclude future modded categories.
 - Stored items must remain protected from vanilla temperature-based rot.
 - The building must have no research prerequisite and should be available for construction as soon as the mod loads.
-- The automatic select-all storage filters setting defaults to enabled.
+- Automatic select-all for empty storage filters defaults to enabled.
+- Automatic addition of newly introduced storable items after mod/DLC changes defaults to enabled.
 - Do not add power, fuel, research gating, or a separate storage container unless the user explicitly changes the design.
 
 ## Architecture
@@ -22,11 +23,14 @@
 - Preserve the inherited ASF storage tabs, registration, retrieval, and save behavior.
 - Mod settings and automatic storage-filter initialization are implemented in the mod's own C# assembly.
 - The filter patch targets RimWorld's Building_Storage.SpawnSetup and checks the exact LillyInfiniteStorage DefName; it does not require a compile-time reference to ASF types.
-- Use ThingFilter.SetAllowAll(null, false) to allow every ThingDef the game considers storable.
-- Initialize both GetParentStoreSettings().filter and GetStoreSettings().filter when their AllowedDefCount is zero.
-- Preserve filters that already contain one or more explicitly allowed ThingDefs.
-- When the setting is switched on during a running game, initialize empty filters on already loaded maps.
-- The setting is stored in ModSettings and defaults to true for both new and previously unset configurations.
+- Use ThingFilter.SetAllowAll(null, false) for an empty filter to allow every ThingDef the game considers storable.
+- Preserve filters that already contain one or more explicitly allowed ThingDefs when applying the empty-filter option.
+- Track storable ThingDefs and configurable SpecialThingFilterDefs using the owning ModContentPack.PackageId plus DefName.
+- Persist those known Def keys in InfiniteStorageSettings so additions and updates are detected across game restarts.
+- When a new Def key appears, add only that ThingDef or special filter to existing LillyInfiniteStorage filters; do not reset prior allowances or restrictions.
+- The first run after this feature is installed seeds the baseline without treating all existing Defs as newly added.
+- When the new-item setting is switched on during a running game, apply the newly detected Defs cached for the current session to existing loaded maps.
+- Removed mod Defs are not actively removed from the saved key set or user filter state beyond the game's own Def loading behavior.
 
 ## Important constraints
 
@@ -36,7 +40,7 @@
 - preventDeteriorationOnTop handles the relevant vanilla environmental deterioration protection for items stored on the building.
 - Do not copy KV Infinite Storage's custom Thing container or Harmony patches. KV is a behavioral reference only.
 - Do not copy ASF source code. Use its public Def names and XML extension API.
-- The automatic filter feature must not overwrite non-empty user filters or globally change unrelated storage buildings.
+- The automatic filter feature must not globally change unrelated storage buildings.
 
 ## Build and validation
 
@@ -60,12 +64,15 @@
 
 1. Load with RimWorld 1.7 and a compatible ASF release.
 2. Confirm the building appears in the ASF storage architect category without completing any research and can be placed on one cell.
-3. Confirm the mod settings category appears and the select-all option defaults to enabled.
+3. Confirm the mod settings category appears and both automatic filter options default to enabled.
 4. Confirm an empty filter is populated with every game-storable item definition when a new storage building is placed.
-5. Confirm non-empty manual filter choices remain unchanged.
-6. Confirm existing empty storage filters are initialized on save load and when the setting is enabled mid-game.
-7. Confirm the Contents tab lists the items and allows them to be retrieved.
-8. Confirm food does not rot over an extended in-game period.
-9. Confirm the building works without power or fuel.
-10. Save and reload with a mix of item types already stored.
-11. Check logs for missing Defs, null graphics, and storage registration errors.
+5. Confirm non-empty manual filter choices remain unchanged by the empty-filter option.
+6. Confirm existing empty storage filters are initialized when loaded and when the select-all setting is enabled mid-game.
+7. Confirm a newly enabled mod, DLC, or mod update with new storable ThingDefs adds only those new items to existing storage filters.
+8. Confirm prior allowed and disallowed choices remain unchanged when new definitions are added.
+9. Confirm disabling the new-item option stops future additions.
+10. Confirm the Contents tab lists the items and allows them to be retrieved.
+11. Confirm food does not rot over an extended in-game period.
+12. Confirm the building works without power or fuel.
+13. Save and reload with a mix of item types already stored.
+14. Check logs for missing Defs, null graphics, and storage registration errors.
