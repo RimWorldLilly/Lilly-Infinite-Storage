@@ -53,7 +53,7 @@
 ## Repository conventions
 
 - About/About.xml supports only 1.7 and lists ASF and Harmony dependencies.
-- About/About.xml registers Lilly.InfiniteStorage.InfiniteStorageMod through modClass.
+- Do not add `<modClass>` to About/About.xml. RimWorld 1.7 `Verse.ModMetaDataInternal` does not define that metadata field; the `InfiniteStorageMod : Mod` implementation remains in `Source/InfiniteStorageMod.cs` without an About metadata registration.
 - The root LoadFolders.xml must load / and 1.7 for v1.7.
 - Keep user-facing descriptions in English and Korean.
 - Update CHANGELOG.md on every commit.

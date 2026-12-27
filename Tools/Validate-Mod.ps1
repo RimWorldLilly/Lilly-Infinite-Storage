@@ -54,8 +54,8 @@ if ($null -ne $about) {
         Add-Error "Unexpected packageId in About/About.xml."
     }
 
-    if ($about.ModMetaData.modClass -ne "Lilly.InfiniteStorage.InfiniteStorageMod") {
-        Add-Error "About/About.xml must register Lilly.InfiniteStorage.InfiniteStorageMod."
+    if ($null -ne $about.ModMetaData.SelectSingleNode("modClass")) {
+        Add-Error "About/About.xml must not contain <modClass>; RimWorld 1.7 ModMetaDataInternal does not define this field."
     }
 
     $descriptionBytes = [System.Text.Encoding]::UTF8.GetByteCount([string]$about.ModMetaData.description)
