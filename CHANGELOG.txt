@@ -1,0 +1,3 @@
+v1.0.12
+- [문서] Infinite Storage 건설 위치, Contents 탭, 자동 필터 옵션, 저장 용량의 한계 및 의존성을 안내
+- [버전] About 기본 사용 설명 추가에 따른 PATCH 갱신
