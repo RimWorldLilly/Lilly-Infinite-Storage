@@ -23,7 +23,8 @@
     <costStuffCount>20</costStuffCount> -->
     <costList>
       <Steel>1</Steel>
-      <ComponentSpacer>1</ComponentSpacer>
+      <!-- <Component>1</Component> -->
+      <!-- <ComponentSpacer>1</ComponentSpacer> -->
     </costList>
     <building>
       <maxItemsInCell>2147483647</maxItemsInCell>
